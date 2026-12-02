@@ -2,94 +2,124 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
 <title>Prix Castor VINCI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap">
 <style>
-  /* Tokens Actemium (bleu #004489 + lime VINCI #C8DB00, Mulish en repli de Vinci Sans) */
+  /* VOICE work, sobre et lisible sur téléphone
+     IDEA le bulletin de souscription Castor : un prix, sa marge, l'échéance
+     PICTURE le prix estimé en grand dans le bandeau bleu, puis trois indicateurs empilés
+     COLOUR nuit #061626, cartes #0d2138, bleu VINCI, lime #c8db00 en accent
+     TYPE Mulish (repli de Vinci Sans)
+     LAYOUT une seule colonne verticale, explications repliées en menus déroulants */
   :root {
-    --bg: #f6f7f8; --card: #ffffff; --sunken: #eceef0; --line: #d9d9d9;
-    --strong: #032145; --text: #3b3c40; --muted: #676b71;
-    --blue: #004489; --blue-hover: #003a73; --blue-soft: #c5dbec;
-    --lime: #c8db00; --on-lime: #032145;
-    --hero: #032145; --hero-2: #004489; --on-hero: #ffffff; --on-hero-muted: #c5dbec;
-    --ok: #5da037; --err: #c5252c;
-    --shadow: 0 1px 3px rgba(3, 33, 69, .10), 0 1px 2px rgba(3, 33, 69, .06);
-    --font: "Vinci Sans", "Mulish", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #061626; --card: #0d2138; --sunken: #102a47; --line: #1e3f63;
-      --strong: #eef4fb; --text: #dce8f5; --muted: #8aa3c0;
-      --blue: #6fb3ea; --blue-hover: #93c6f0; --blue-soft: #1e3f63;
-      --hero: #0c2742; --hero-2: #0d3a6b; --ok: #3fb84f; --err: #f2867e; --shadow: none; color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
+    color-scheme: dark;
     --bg: #061626; --card: #0d2138; --sunken: #102a47; --line: #1e3f63;
     --strong: #eef4fb; --text: #dce8f5; --muted: #8aa3c0;
-    --blue: #6fb3ea; --blue-hover: #93c6f0; --blue-soft: #1e3f63;
-    --hero: #0c2742; --hero-2: #0d3a6b; --ok: #3fb84f; --err: #f2867e; --shadow: none; color-scheme: dark;
+    --blue: #6fb3ea; --blue-soft: #1e3f63;
+    --lime: #c8db00; --on-lime: #032145;
+    --hero: #0c2742; --hero-2: #0d3a6b; --on-hero-muted: #c5dbec;
+    --ok: #5fd068; --err: #f2867e;
+    --font: "Vinci Sans", "Mulish", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
   }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 var(--font); }
-  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 48px; display: grid; gap: 16px; }
-  h1 { font-size: 1.75rem; line-height: 1.15; font-weight: 800; color: var(--strong); margin: 6px 0 0; text-wrap: balance; }
-  h2 { font-size: .75rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--strong);
-       margin: 0 0 16px; display: flex; align-items: center; gap: 10px; }
-  h2::before, .kicker::before { content: ""; width: 24px; height: 4px; background: var(--lime); border-radius: 2px; flex: none; }
-  .kicker { font-size: .75rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--blue);
-            display: flex; align-items: center; gap: 10px; }
-  .sub { color: var(--muted); margin: 6px 0 0; }
-  .chip { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: .75rem; font-weight: 700;
-          letter-spacing: .04em; text-transform: uppercase; background: var(--lime); color: var(--on-lime); }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; min-width: 0; box-shadow: var(--shadow); }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { background: var(--bg); }
+  body { margin: 0; color: var(--text); font: 16px/1.5 var(--font); overflow-x: clip; }
+  main { max-width: 560px; margin: 0 auto; display: grid; gap: 12px;
+         padding-block: 24px 40px;
+         padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  h1 { font-size: 1.5rem; line-height: 1.15; font-weight: 800; color: var(--strong); margin: 0; }
+  .sub { color: var(--muted); margin: 2px 0 0; font-size: .9rem; }
   .num { font-variant-numeric: tabular-nums; }
 
-  /* Bloc prix */
-  .hero { background: linear-gradient(135deg, var(--hero) 0%, var(--hero-2) 100%); color: var(--on-hero);
-          border-radius: 10px; padding: 24px; display: grid; gap: 4px; }
+  /* Prix */
+  .hero { background: linear-gradient(160deg, var(--hero) 0%, var(--hero-2) 100%); border: 1px solid var(--line);
+          border-radius: 14px; padding: 20px; display: grid; gap: 2px; }
   .hero .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .hero .offer { font-size: .8rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--on-hero-muted); }
-  .hero .price { font-size: 3.5rem; line-height: 1.1; font-weight: 800; margin: 6px 0 2px; }
-  .hero .range { color: var(--on-hero-muted); }
-  .hero .range strong { color: var(--on-hero); }
+  .hero .offer { font-size: .9rem; font-weight: 700; color: var(--on-hero-muted); }
+  .chip { padding: 2px 8px; border-radius: 4px; font-size: .75rem; font-weight: 800; background: var(--lime); color: var(--on-lime); white-space: nowrap; }
+  .hero .k { font-size: .85rem; color: var(--on-hero-muted); margin-top: 10px; }
+  .hero .price { font-size: clamp(2.8rem, 14vw, 4rem); line-height: 1.05; font-weight: 800; color: #fff; letter-spacing: -.02em; }
 
-  /* Frise : 20 séances → fixation → communication → souscription */
-  .flow { display: flex; gap: 6px; align-items: stretch; }
-  .flow > div { border-radius: 6px; padding: 10px; min-width: 0; }
-  .flow .t { font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--strong); }
-  .flow .d { font-size: .8rem; font-weight: 600; color: var(--muted); }
-  .win { flex: 5 1 0; background: var(--sunken); }
-  .squares { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px; margin: 8px 0 6px; }
-  .squares span { height: 26px; border-radius: 3px; background: var(--card); border: 1px solid var(--line); }
+  .hero .plain { margin: 8px 0 0; color: var(--text); }
+  .hero .plain b { color: #fff; }
+
+  /* Verdict : moins cher / plus cher que l'offre en cours */
+  .verdict { margin-top: 16px; display: flex; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 10px;
+             background: color-mix(in srgb, var(--ok) 16%, transparent); border: 1px solid color-mix(in srgb, var(--ok) 45%, transparent); }
+  .verdict.bad { background: color-mix(in srgb, var(--err) 16%, transparent); border-color: color-mix(in srgb, var(--err) 45%, transparent); }
+  .verdict .big { flex: none; font-size: 1.75rem; font-weight: 800; white-space: nowrap; color: var(--ok); }
+  .verdict.bad .big { color: var(--err); }
+  .verdict .txt { font-size: .9rem; color: var(--text); }
+  .verdict .txt b { display: block; color: var(--strong); font-size: 1rem; }
+
+  /* Cartes questions */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: grid; gap: 10px; }
+  .card .q { font-weight: 800; color: var(--strong); font-size: 1.05rem; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .card .big { font-size: 2.4rem; font-weight: 800; color: var(--strong); line-height: 1; letter-spacing: -.02em; }
+  .card .big small { font-size: 1rem; color: var(--muted); font-weight: 700; margin-left: 6px; letter-spacing: 0; }
+  .card p { margin: 0; }
+  .card p b { color: var(--strong); white-space: nowrap; }
+  .card .s { color: var(--muted); font-size: .9rem; }
+  .badge { font-size: .75rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--ok); color: #062610; white-space: nowrap; }
+  .badge.mid { background: #f5b94a; color: #2b1a00; } .badge.low { background: var(--err); color: #2b0805; }
+
+  /* Date limite de l'offre en cours */
+  .deadline { border: 2px solid var(--lime); }
+  .badge.dl { background: var(--lime); color: var(--on-lime); }
+  .deadline .big { color: var(--lime); }
+  .dl-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .dl-row > div { background: var(--sunken); border-radius: 8px; padding: 10px 12px; }
+  .dl-v { font-size: 1.4rem; font-weight: 800; color: var(--strong); white-space: nowrap; }
+
+  /* Jauge de précision */
+  .gauge { position: relative; height: 34px; }
+  .gauge .track { position: absolute; left: 0; right: 0; top: 12px; height: 10px; border-radius: 5px; background: var(--sunken); }
+  .gauge .zone { position: absolute; top: 12px; height: 10px; border-radius: 5px; background: var(--blue); }
+  .gauge .pin { position: absolute; top: 3px; width: 4px; height: 28px; background: #fff; border-radius: 2px; transform: translateX(-50%); }
+  .gends { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); }
+
+  /* Menus déroulants */
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  summary { cursor: pointer; font-weight: 700; color: var(--strong); padding: 16px 20px; list-style: none;
+            display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+                   transform: rotate(45deg); transition: transform .15s; flex: none; margin-top: -4px; }
+  details[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+  summary:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: 14px; }
+  .body { padding: 0 20px 20px; display: grid; gap: 14px; }
+  .body p { margin: 0; }
+  .note, .method { color: var(--muted); font-size: .85rem; margin: 0; }
+
+  /* Étapes de fixation (verticales) */
+  .steps { display: grid; gap: 8px; }
+  .steps > div { background: var(--sunken); border-radius: 8px; padding: 10px 12px; }
+  .steps > div.now { outline: 2px solid var(--blue); outline-offset: -2px; }
+  .steps .t { font-size: .8rem; font-weight: 800; color: var(--strong); }
+  .steps .d { font-size: .85rem; color: var(--muted); }
+  .steps .fix { background: var(--lime); } .steps .fix .t, .steps .fix .d { color: var(--on-lime); }
+  .squares { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; margin: 8px 0 6px; }
+  .squares span { height: 22px; border-radius: 4px; background: var(--sunken); border: 1px solid var(--line); }
   .squares span.known { background: var(--blue); border-color: var(--blue); }
-  .win .ends { display: flex; justify-content: space-between; }
-  .fix { flex: 0 0 84px; background: var(--lime); text-align: center; display: grid; align-content: center; }
-  .fix .t, .fix .d { color: var(--on-lime); }
-  .comm { flex: 1.4 1 0; background: var(--sunken); }
-  .subs { flex: 2 1 0; background: var(--sunken); }
-  .flow > div.now { outline: 2px solid var(--blue); outline-offset: -2px; }
-  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-size: .8rem; color: var(--muted); }
-  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 6px;
-              border: 1px solid var(--line); background: var(--card); }
-  .legend i.known { background: var(--blue); border-color: var(--blue); }
+  .ends { display: flex; justify-content: space-between; }
+  .eq { display: grid; gap: 6px; padding: 12px; border-radius: 8px; border: 1px solid var(--line); }
+  .eq div { display: flex; justify-content: space-between; gap: 12px; }
+  .eq .res { border-top: 1px solid var(--line); padding-top: 6px; font-weight: 800; color: var(--strong); }
 
-  .legend i.calc { background: var(--lime); border-color: var(--lime); }
-  .legend i.sub { background: var(--blue-soft); border-color: var(--blue-soft); }
-  .legend i.today { background: var(--err); border-color: var(--err); width: 3px; }
-
-  /* Frise glissante */
+  /* Calendrier */
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .8rem; color: var(--muted); }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
+  .legend i.calc { background: var(--lime); } .legend i.sub { background: var(--blue-soft); } .legend i.today { background: var(--err); width: 3px; }
   .tl-wrap { overflow-x: auto; }
   .tl { position: relative; min-width: 560px; height: 150px; overflow: hidden; }
-  .tl .month { position: absolute; top: 22px; bottom: 0; border-left: 1px solid var(--line); padding: 108px 0 0 4px;
-               font-size: .7rem; color: var(--muted); white-space: nowrap; }
+  .tl .month { position: absolute; top: 22px; bottom: 0; border-left: 1px solid var(--line); padding: 108px 0 0 4px; font-size: .7rem; color: var(--muted); white-space: nowrap; }
   .tl .month.year { color: var(--strong); font-weight: 700; border-left-color: var(--muted); }
-  .tl .bar { position: absolute; height: 26px; border-radius: 4px; font-size: .7rem; font-weight: 700; padding: 5px 6px;
-             white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tl .bar { position: absolute; height: 26px; border-radius: 4px; font-size: .7rem; font-weight: 700; padding: 5px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tl .bar.sub { top: 30px; background: var(--blue-soft); color: var(--strong); }
-  .tl .bar.sub.open { background: var(--blue); color: #fff; }
+  .tl .bar.sub.open { background: var(--blue); color: #061626; }
   .tl .bar.calc { top: 64px; background: var(--lime); padding: 0; }
   .tl .fixl { position: absolute; top: 94px; font-size: .7rem; font-weight: 700; color: var(--strong); white-space: nowrap; transform: translateX(-50%); }
   .tl .fixl.close { color: var(--blue); }
@@ -97,60 +127,33 @@
   .tl .today { position: absolute; top: 18px; bottom: 22px; width: 3px; background: var(--err); border-radius: 2px; }
   .tl .todayl { position: absolute; top: 0; font-size: .7rem; font-weight: 700; color: var(--err); white-space: nowrap; }
 
-  .eq { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 18px;
-        padding-top: 16px; border-top: 1px solid var(--line); text-align: center; }
-  .eq .v { font-size: 1.375rem; font-weight: 700; color: var(--strong); }
-  .eq .k { font-size: .75rem; color: var(--muted); }
-  .eq .op { font-size: 1.5rem; font-weight: 300; color: var(--muted); }
-  .eq .res .v { color: var(--blue); }
-
   /* Fiabilité */
-  .rel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px; align-items: end; }
-  .big { font-size: 2.75rem; line-height: 1; font-weight: 800; color: var(--strong); }
-  .k { color: var(--muted); font-size: .85rem; }
-  .proba { margin-top: 14px; font-size: .95rem; }
-  .proba strong { color: var(--strong); font-size: 1.2rem; }
   .chart { display: flex; align-items: flex-end; gap: 6px; height: 150px; }
-  .chart > div { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+  .chart > div { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
   .chart .bar { width: 100%; max-width: 40px; background: var(--blue-soft); border-radius: 3px 3px 0 0; }
   .chart .now .bar { background: var(--blue); }
-  .chart .val { font-size: .7rem; font-weight: 700; color: var(--strong); margin-bottom: 3px; white-space: nowrap; }
+  .chart .val { font-size: .65rem; font-weight: 700; color: var(--strong); margin-bottom: 3px; white-space: nowrap; }
   .chart .lab { font-size: .7rem; color: var(--muted); margin-top: 4px; white-space: nowrap; }
   .chart .now .lab { color: var(--blue); font-weight: 700; }
-  .method { margin: 14px 0 0; font-size: .8rem; color: var(--muted); }
+  .proba strong { color: var(--strong); }
 
-  .compare { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .compare .v { font-size: 1.5rem; font-weight: 700; color: var(--strong); }
-  .delta { font-weight: 700; } .delta.up { color: var(--ok); } .delta.down { color: var(--err); }
-
-  details summary { cursor: pointer; font-weight: 700; color: var(--strong); }
-  details summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-  .table-wrap { overflow-x: auto; margin-top: 12px; }
-  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  th, td { padding: 8px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .9rem; }
+  th, td { padding: 7px 6px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
   th:first-child, td:first-child { text-align: left; }
-  th { color: var(--muted); font-weight: 700; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
+  th { color: var(--muted); font-weight: 700; font-size: .8rem; }
   td.used { font-weight: 700; color: var(--strong); }
   td.muted { color: var(--muted); }
-  .note { color: var(--muted); font-size: .85rem; margin: 0; }
   .err { color: var(--err); }
-  a { color: var(--blue); } a:hover { color: var(--blue-hover); }
-  @media (max-width: 640px) {
-    .flow { flex-wrap: wrap; }
-    .win { flex-basis: 100%; }
-    .fix { flex: 1 1 30%; } .comm, .subs { flex: 1 1 30%; }
-    .rel { grid-template-columns: 1fr; }
-    .hero .price { font-size: 2.6rem; }
-    .chart .val { font-size: .6rem; }
-  }
+  a { color: var(--blue); }
 </style>
 </head>
 <body>
 
 <main>
   <header>
-    <div class="kicker">Actualité Castor · calendrier 2027</div>
-    <h1>Prix de souscription Castor VINCI</h1>
+    <h1>Prix Castor VINCI</h1>
+    <p class="sub">Estimation du prochain prix de souscription</p>
   </header>
 
   <section class="hero" aria-live="polite">
@@ -158,81 +161,112 @@
       <span class="offer num" id="offer">Prochaine offre</span>
       <span class="chip" id="phase">…</span>
     </div>
+    <div class="k">Prix d'achat estimé d'une action VINCI</div>
     <div class="price num" id="price">…</div>
-    <div class="range num" id="range"></div>
+    <p class="plain num" id="plain"></p>
+    <div class="verdict num" id="verdict">
+      <div class="big" id="var">…</div>
+      <div class="txt" id="var-s"></div>
+    </div>
   </section>
 
-  <section class="card">
-    <h2>Calendrier sur 16 mois</h2>
-    <div class="tl-wrap"><div class="tl num" id="tl" role="img" aria-label="Frise des offres Castor sur 16 mois"></div></div>
-    <div class="legend"><span><i class="calc"></i>20 séances de calcul</span><span><i class="sub"></i>Souscription</span>
-      <span><i class="today"></i>Aujourd'hui</span><span>± = marge d'erreur de l'estimation (8 chances sur 10)</span></div>
+  <section class="card deadline num" id="deadline" hidden>
+    <div class="q">Date limite d'achat <span class="badge dl">Offre en cours</span></div>
+    <div class="big" id="dl-date">…</div>
+    <p id="dl-text"></p>
+    <div class="dl-row">
+      <div><div class="s">Jusqu'au <span id="dl-end"></span></div><div class="dl-v" id="dl-cur"></div><div class="s" id="dl-cur-k"></div></div>
+      <div><div class="s">À partir du <span id="dl-next-start"></span></div><div class="dl-v" id="dl-next"></div><div class="s">estimé</div></div>
+    </div>
   </section>
 
-  <section class="card">
-    <h2>Comment le prix est fixé</h2>
-    <div class="flow num">
-      <div class="win" id="s-win">
-        <div class="t">20 séances de bourse</div>
-        <div class="squares" id="squares" aria-hidden="true"></div>
-        <div class="ends d"><span id="w-from"></span><span id="w-to"></span></div>
+  <section class="card num">
+    <div class="q">Quand le prix sera-t-il définitif ?</div>
+    <div class="big" id="days">…</div>
+    <p id="days-s"></p>
+    <div class="squares" id="squares" aria-hidden="true"></div>
+    <div class="ends s"><span id="w-from"></span><span id="known-count"></span><span id="w-to"></span></div>
+  </section>
+
+  <section class="card num">
+    <div class="q">L'estimation est-elle fiable ? <span class="badge" id="level">…</span></div>
+    <div class="big" id="err">…</div>
+    <p id="range"></p>
+    <div class="gauge" aria-hidden="true"><div class="track"></div><div class="zone" id="g-zone"></div><div class="pin" id="g-pin"></div></div>
+    <div class="gends"><span id="g-lo"></span><span id="g-hi"></span></div>
+    <p class="s" id="level-s"></p>
+  </section>
+
+  <details>
+    <summary>Comment le prix est calculé</summary>
+    <div class="body num">
+      <p>Chaque jour d'ouverture de la Bourse, on note le prix de l'action VINCI à 9 h. VINCI fait la moyenne des 20 derniers jours avant la date de fixation, puis retire 5 % : c'est la réduction offerte aux salariés.</p>
+      <p class="note">Pour les jours pas encore passés, on suppose que le prix restera celui d'aujourd'hui. C'est pour cela que l'estimation peut encore bouger un peu.</p>
+      <div class="steps">
+        <div id="s-win">
+          <div class="t">1. On relève 20 jours de bourse</div>
+          <div class="d" id="w-range"></div>
+        </div>
+        <div class="fix" id="s-fix"><div class="t">2. Le prix devient définitif</div><div class="d" id="f-date"></div></div>
+        <div id="s-comm"><div class="t">3. VINCI annonce le prix</div><div class="d" id="c-date"></div></div>
+        <div id="s-subs"><div class="t">4. Tu peux acheter à ce prix</div><div class="d" id="u-date"></div></div>
       </div>
-      <div class="fix" id="s-fix"><div class="t">Fixation</div><div class="d" id="f-date"></div></div>
-      <div class="comm" id="s-comm"><div class="t">Annonce</div><div class="d" id="c-date"></div></div>
-      <div class="subs" id="s-subs"><div class="t">Souscription</div><div class="d" id="u-date"></div></div>
-    </div>
-    <div class="legend"><span><i class="known"></i>Cours d'ouverture connu</span><span><i></i>Séance à venir</span><span id="known-count"></span></div>
-    <div class="eq num">
-      <div><div class="v" id="avg">…</div><div class="k">Moyenne des 20 ouvertures</div></div>
-      <div class="op" aria-hidden="true">−</div>
-      <div><div class="v">5 %</div><div class="k">Décote</div></div>
-      <div class="op" aria-hidden="true">=</div>
-      <div class="res"><div class="v" id="price2">…</div><div class="k">Prix de souscription</div></div>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>Fiabilité de l'estimation</h2>
-    <div class="rel">
-      <div>
-        <div class="big num" id="err">…</div>
-        <div class="k">Marge d'erreur probable aujourd'hui (8 chances sur 10)</div>
-        <div class="proba num">Chance d'être à moins de 2 % du prix final : <strong id="p2">…</strong></div>
-      </div>
-      <div>
-        <div class="chart num" id="chart" role="img" aria-label="Marge d'erreur selon le nombre de séances avant la fixation"></div>
+      <div class="eq">
+        <div><span>Moyenne des 20 jours</span><span id="avg">…</span></div>
+        <div><span>Réduction salariés</span><span>− 5 %</span></div>
+        <div class="res"><span>Prix d'achat</span><span id="price2">…</span></div>
       </div>
     </div>
-    <p class="method num" id="method"></p>
-  </section>
+  </details>
 
-  <section class="card" id="current" hidden>
-    <h2>Offre ouverte actuellement</h2>
-    <div class="compare num">
-      <div><div class="v" id="cur-price"></div><div class="k" id="cur-k"></div></div>
-      <div class="k">Estimation suivante : <span class="delta" id="cur-delta"></span></div>
+  <details>
+    <summary>Les mots à connaître</summary>
+    <div class="body">
+      <p><b>Castor</b> : le plan qui permet aux salariés de VINCI d'acheter des actions de l'entreprise moins cher.</p>
+      <p><b>Action</b> : une petite part de l'entreprise. Son prix change chaque jour en Bourse.</p>
+      <p><b>Jour de bourse</b> : un jour où la Bourse de Paris est ouverte, c'est-à-dire en semaine, hors quelques jours fériés.</p>
+      <p><b>Fixation</b> : le jour où le prix d'achat devient définitif. Après, il ne bouge plus.</p>
+      <p><b>Marge d'erreur</b> : de combien le prix final peut encore s'écarter de l'estimation, 8 fois sur 10.</p>
     </div>
-  </section>
+  </details>
 
-  <section class="card">
-    <details>
-      <summary>Détail des 20 séances</summary>
+  <details>
+    <summary>Comment la précision s'améliore</summary>
+    <div class="body num">
+      <p class="proba">Chance d'être à moins de 2 % du prix final : <strong id="p2">…</strong></p>
+      <div class="chart" id="chart" role="img" aria-label="Marge d'erreur selon le nombre de séances avant la fixation"></div>
+      <p class="method" id="method"></p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Calendrier sur 16 mois</summary>
+    <div class="body">
+      <div class="tl-wrap"><div class="tl num" id="tl" role="img" aria-label="Frise des offres Castor sur 16 mois"></div></div>
+      <div class="legend"><span><i class="calc"></i>20 séances de calcul</span><span><i class="sub"></i>Souscription</span><span><i class="today"></i>Aujourd'hui</span></div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Détail des 20 séances</summary>
+    <div class="body">
       <div class="table-wrap">
         <table>
           <thead><tr><th>Séance</th><th>Ouverture</th><th>Clôture</th></tr></thead>
           <tbody id="rows"><tr><td colspan="3">Chargement des cours…</td></tr></tbody>
         </table>
       </div>
-    </details>
-  </section>
+    </div>
+  </details>
 
   <p class="note">Cours Yahoo Finance (DG.PA), <span id="updated">mise à jour inconnue</span>. Estimation indicative :
     le prix officiel est publié sur <a href="https://www.castor.vinci.com">castor.vinci.com</a>.</p>
 </main>
 
 <script>
+{
   const eur = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
-  const pct = new Intl.NumberFormat("fr-FR", { style: "percent", maximumFractionDigits: 1, signDisplay: "always" });
+  const pct = new Intl.NumberFormat("fr-FR", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: "always" });
   const pct0 = new Intl.NumberFormat("fr-FR", { style: "percent", maximumFractionDigits: 0 });
   const pct1 = new Intl.NumberFormat("fr-FR", { style: "percent", maximumFractionDigits: 1 });
   const day = new Intl.DateTimeFormat("fr-FR", { weekday: "short", day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
@@ -249,7 +283,6 @@
   const FIRST_NEW_YEAR = 2027; // le nouveau calendrier commence avec Castor Relais 2027/1
   const Z80 = 1.2816;          // quantile pour un intervalle à 80 %
 
-  // Dates manipulées en UTC minuit, clé "AAAA-MM-JJ"
   const D = (y, m, d) => new Date(Date.UTC(y, m, d));
   const key = d => d.toISOString().slice(0, 10);
   const fromKey = k => new Date(k + "T00:00:00Z");
@@ -263,14 +296,11 @@
     return D(y, Math.floor(n / 31) - 1, (n % 31) + 1);
   }
   const weekend = d => d.getUTCDay() === 0 || d.getUTCDay() === 6;
-
-  // Jours de fermeture d'Euronext Paris
   function isSession(d) {
     if (weekend(d)) return false;
     const y = d.getUTCFullYear(), e = easter(y);
     return ![D(y, 0, 1), addDays(e, -2), addDays(e, 1), D(y, 4, 1), D(y, 11, 25), D(y, 11, 26)].map(key).includes(key(d));
   }
-  // Jours fériés français (pour « dernier jour ouvré »)
   function isWorkingDay(d) {
     if (weekend(d)) return false;
     const y = d.getUTCFullYear(), e = easter(y);
@@ -278,14 +308,11 @@
                  D(y, 6, 14), D(y, 7, 15), D(y, 10, 1), D(y, 10, 11), D(y, 11, 25)];
     return !off.map(key).includes(key(d));
   }
-  // Nombre de séances d dans ]a, b]
   function sessionsBetween(a, b) {
     let n = 0;
     for (let d = addDays(fromKey(a), 1); key(d) <= b; d = addDays(d, 1)) if (isSession(d)) n++;
     return n;
   }
-
-  // Offre n du millésime y : souscription 1er jan./mai/sept. → 15 avr./août/déc., fixation le 15 du mois précédent
   function offer(y, n) {
     const startMonth = [0, 4, 8][n - 1];
     let fix = startMonth === 0 ? D(y - 1, 11, 15) : D(y, startMonth - 1, 15);
@@ -300,9 +327,8 @@
       for (let n = 1; n <= 3; n++) { const o = offer(y, n); if (o.start > today) return o; }
   }
 
-  // Statistiques : le cours suit une marche aléatoire de volatilité quotidienne sigma.
-  // Les séances à venir sont estimées au dernier cours connu ; l'erreur relative sur la moyenne
-  // a pour écart-type sigma/20 · √(Σi Σj min(hi, hj)), hi = nombre de séances jusqu'à la séance i.
+  // Marche aléatoire de volatilité quotidienne sigma : écart-type relatif de la moyenne
+  // = sigma/20 · √(Σi Σj min(hi, hj)), hi = nombre de séances jusqu'à la séance i.
   function dailyVol(ps) {
     const r = [];
     for (let i = 1; i < ps.length; i++) r.push(Math.log(ps[i].open / ps[i - 1].open));
@@ -315,11 +341,10 @@
     for (const a of horizons) for (const b of horizons) s += Math.min(a, b);
     return sigma / 20 * Math.sqrt(s);
   }
-  // d séances avant la fixation : les séances de calcul sont à l'horizon j + d (j = −20…−1)
   const horizonsAt = d => Array.from({ length: 20 }, (_, i) => i - 20 + d).filter(h => h > 0);
-  function erf(x) { // Abramowitz & Stegun 7.1.26
+  function erf(x) {
     const t = 1 / (1 + 0.3275911 * Math.abs(x));
-    const y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+    const y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-(x ** 2));
     return x >= 0 ? y : -y;
   }
 
@@ -327,6 +352,7 @@
   const $ = id => document.getElementById(id);
   const fmt = k => dm.format(fromKey(k));
   const fmtY = k => dm.format(fromKey(k)) + " " + k.slice(0, 4);
+  const pctTxt = x => (x * 100).toFixed(1).replace(".", ",") + " %";
 
   function render() {
     if (!prices.length) return;
@@ -338,7 +364,6 @@
     const known = o.window.filter(k => byKey.has(k));
     const sigma = dailyVol(prices);
 
-    // Estimation : cours connus + dernier cours pour les séances à venir
     const opens = o.window.map(k => byKey.has(k) ? byKey.get(k).open : last.open);
     const avg = opens.reduce((s, x) => s + x, 0) / 20;
     const est = Math.round(avg * 95) / 100;
@@ -346,24 +371,73 @@
     const sd = relStd(horizons, sigma);
     const dNow = horizons.length ? sessionsBetween(lastKey, o.fix) : 0;
 
-    const phase = known.length === 20 ? "Prix calculé" : known.length ? `Calcul en cours · ${known.length}/20` : "Estimation";
-    $("offer").textContent = `Castor Relais ${o.id} · fixé le ${fmtY(o.fix)}`;
-    $("phase").textContent = phase;
+    // En-tête et indicateurs
+    $("offer").textContent = `Castor Relais ${o.id}`;
+    $("phase").textContent = known.length === 20 ? "Prix calculé" : known.length ? `Calcul ${known.length}/20` : "Estimation";
     $("price").textContent = eur.format(est);
     $("price2").textContent = eur.format(est);
     $("avg").textContent = eur.format(avg);
-    $("range").innerHTML = sd
-      ? `8 chances sur 10 entre <strong>${eur.format(est * (1 - Z80 * sd))}</strong> et <strong>${eur.format(est * (1 + Z80 * sd))}</strong>`
-      : "Toutes les séances sont connues : le calcul est exact.";
 
-    // Frise glissante : du 1er du mois courant à +16 mois
+    $("plain").innerHTML = `Prix auquel les salariés pourront acheter du <b>${fmt(o.start)}</b> au <b>${fmtY(o.end)}</b>. `
+      + `Avec 1 000 €, cela fait environ <b>${Math.floor(1000 / est)} actions</b>.`;
+
+    // Précision
+    const e80 = Z80 * sd, lo = est * (1 - e80), hi = est * (1 + e80);
+    $("err").innerHTML = sd ? `± ${pctTxt(e80)}<small>soit ± ${eur.format(est * e80)}</small>` : "Exact";
+    $("range").innerHTML = sd
+      ? `Le prix final sera très probablement entre <b>${eur.format(lo)}</b> et <b>${eur.format(hi)}</b>.`
+      : "Les 20 jours sont connus : le prix est définitif.";
+    const scale = Math.max(0.03, e80 * 1.6);
+    const gp = x => 50 + (x / est - 1) / scale * 50;
+    $("g-zone").style.cssText = `left:${gp(lo)}%;width:${gp(hi) - gp(lo)}%`;
+    $("g-pin").style.left = "50%";
+    $("g-lo").textContent = "← moins cher";
+    $("g-hi").textContent = "plus cher →";
+    const lvl = !sd || e80 < 0.02 ? ["Très fiable", ""] : e80 < 0.06 ? ["Assez fiable", "mid"] : ["Encore incertain", "low"];
+    $("level").textContent = lvl[0];
+    $("level").className = "badge " + lvl[1];
+    $("level-s").textContent = sd ? `Plus on approche du ${fmt(o.fix)}, plus l'estimation est précise.` : "";
+
+    // Compte à rebours
+    const days = Math.round((fromKey(o.fix) - fromKey(today)) / 864e5);
+    $("days").innerHTML = days > 0 ? `${days} jour${days > 1 ? "s" : ""}<small>le ${fmtY(o.fix)}</small>` : "C'est fixé";
+    $("days-s").textContent = known.length === 20
+      ? "Les 20 jours de bourse sont comptés : le prix ne bougera plus."
+      : `Le prix se construit sur 20 jours de bourse. ${known.length} sont déjà comptés, il en reste ${20 - known.length}.`;
+
+    // Date limite de l'offre en cours
+    const cur = KNOWN_OFFERS.find(x => x.start <= today && today <= x.end);
+    $("deadline").hidden = !cur;
+    if (cur) {
+      const left = Math.round((fromKey(cur.end) - fromKey(today)) / 864e5);
+      $("dl-date").innerHTML = `${fmtY(cur.end)}<small>${left > 0 ? `dans ${left} jour${left > 1 ? "s" : ""}` : "aujourd'hui"}</small>`;
+      $("dl-text").innerHTML = `Jusqu'au <b>${fmtY(cur.end)}</b>, l'offre ${cur.id} est encore ouverte au prix de <b>${eur.format(cur.price)}</b>. `
+        + `Après, il faudra attendre le <b>${fmtY(o.start)}</b> pour acheter au nouveau prix.`;
+      $("dl-end").textContent = fmt(cur.end);
+      $("dl-cur").textContent = eur.format(cur.price);
+      $("dl-cur-k").textContent = "prix fixé";
+      $("dl-next-start").textContent = fmt(o.start);
+      $("dl-next").textContent = eur.format(est);
+    }
+
+    // Comparaison avec le prix précédent
+    const prev = KNOWN_OFFERS.filter(x => x.start < o.start).pop();
+    if (prev) {
+      const delta = est / prev.price - 1;
+      $("var").textContent = pct.format(delta);
+      $("verdict").className = "verdict num" + (delta > 0 ? " bad" : "");
+      const what = prev === cur ? "l'offre en cours" : "l'offre précédente";
+      $("var-s").innerHTML = (delta <= 0
+        ? `<b>Moins cher que ${what}</b>Tu obtiens plus d'actions pour la même somme.`
+        : `<b>Plus cher que ${what}</b>Tu obtiens moins d'actions pour la même somme.`)
+        + ` Offre ${prev.id} : ${eur.format(prev.price)}.`;
+    } else $("verdict").hidden = true;
+
+    // Calendrier sur 16 mois
     const t0 = D(+today.slice(0, 4), +today.slice(5, 7) - 1, 1), t1 = D(t0.getUTCFullYear(), t0.getUTCMonth() + 16, 1);
     const pos = k => Math.min(100, Math.max(0, (fromKey(k) - t0) / (t1 - t0) * 100));
     const span = (a, b) => `left:${pos(a)}%;width:${Math.max(0.4, pos(key(addDays(fromKey(b), 1))) - pos(a))}%`;
-    const errOf = x => {
-      const hs = x.window.filter(k => !byKey.has(k)).map(k => Math.max(1, sessionsBetween(lastKey, k)));
-      return Z80 * relStd(hs, sigma);
-    };
+    const errOf = x => Z80 * relStd(x.window.filter(k => !byKey.has(k)).map(k => Math.max(1, sessionsBetween(lastKey, k))), sigma);
     const tlOffers = [];
     for (let y = +today.slice(0, 4); y <= t1.getUTCFullYear() + 1; y++)
       for (let n = 1; n <= 3; n++) if (y >= FIRST_NEW_YEAR) tlOffers.push(offer(y, n));
@@ -381,49 +455,38 @@
       tl += `<div class="bar sub${x.start <= today && today <= x.end ? " open" : ""}" style="${span(x.start, x.end)}">Relais ${x.id}</div>`;
       tl += `<div class="bar calc" style="${span(x.window[0], x.window[19])}" title="Calcul ${fmt(x.window[0])} → ${fmt(x.window[19])}"></div>`;
       tl += `<div class="fixm" style="left:${pos(x.fix)}%" title="Fixation ${fmtY(x.fix)}"></div>`;
-      tl += `<div class="fixl${x.id === o.id ? " close" : ""}" style="left:${pos(x.fix)}%">${fmt(x.fix)} · ${e ? "±" + (e * 100).toFixed(1).replace(".", ",") + " %" : "exact"}</div>`;
+      tl += `<div class="fixl${x.id === o.id ? " close" : ""}" style="left:${pos(x.fix)}%">${fmt(x.fix)} · ${e ? "±" + pctTxt(e) : "exact"}</div>`;
     }
     const tp = pos(today);
     tl += `<div class="today" style="left:${tp}%"></div>`;
-    tl += `<div class="todayl" style="left:${tp}%;${tp > 70 ? "transform:translateX(-100%)" : "margin-left:6px"}">Aujourd'hui · prochain prix ±${(Z80 * sd * 100).toFixed(1).replace(".", ",")} %</div>`;
+    tl += `<div class="todayl" style="left:${tp}%;${tp > 70 ? "transform:translateX(-100%)" : "margin-left:6px"}">Aujourd'hui</div>`;
     $("tl").innerHTML = tl;
 
-    // Frise de l'offre suivante
+    // Étapes de fixation
     $("squares").innerHTML = o.window.map(k => `<span class="${byKey.has(k) ? "known" : ""}" title="${fmt(k)}"></span>`).join("");
     $("w-from").textContent = fmt(o.window[0]);
     $("w-to").textContent = fmt(o.window[19]);
     $("f-date").textContent = fmtY(o.fix);
     $("c-date").textContent = `${fmt(o.commFrom)} → ${fmt(o.commTo)}`;
     $("u-date").textContent = `${fmt(o.start)} → ${fmtY(o.end)}`;
-    $("known-count").textContent = `${known.length}/20 connues`;
-    const stages = [["s-win", o.window[0], o.window[19]], ["s-fix", o.fix, o.fix], ["s-comm", o.commFrom, o.commTo], ["s-subs", o.start, o.end]];
-    stages.forEach(([id, a, b]) => $(id).classList.toggle("now", today >= a && today <= b));
+    $("known-count").textContent = `${known.length}/20 comptés`;
+    $("w-range").textContent = `Du ${fmt(o.window[0])} au ${fmt(o.window[19])} : le prix de l'action à 9 h chaque jour.`;
+    [["s-win", o.window[0], o.window[19]], ["s-fix", o.fix, o.fix], ["s-comm", o.commFrom, o.commTo], ["s-subs", o.start, o.end]]
+      .forEach(([id, a, b]) => $(id).classList.toggle("now", today >= a && today <= b));
 
-    // Fiabilité : aujourd'hui + courbe selon la distance à la fixation
-    $("err").textContent = sd ? "± " + pct1.format(Z80 * sd).replace(/\s?%/, " %") : "0 %";
+    // Fiabilité
     $("p2").textContent = sd ? pct0.format(erf(0.02 / (sd * Math.SQRT2))) : "100 %";
     const points = [...new Set([60, 40, 30, 20, 10, 5, 1, dNow])].filter(d => d > 0 || d === dNow).sort((a, b) => b - a);
     const errs = points.map(d => Z80 * relStd(horizonsAt(d), sigma));
     const max = Math.max(...errs, 1e-9);
     $("chart").innerHTML = points.map((d, i) => `
       <div class="${d === dNow ? "now" : ""}">
-        <div class="val">±${(errs[i] * 100).toFixed(1).replace(".", ",")} %</div>
+        <div class="val">±${(errs[i] * 100).toFixed(1).replace(".", ",")}</div>
         <div class="bar" style="height:${Math.max(2, errs[i] / max * 100)}px"></div>
         <div class="lab">${d === dNow ? "Auj." : d <= 0 ? "Fixé" : "J−" + d}</div>
       </div>`).join("");
-    $("method").textContent = `J−n = n séances de bourse avant la fixation. Calcul sur la volatilité récente de l'action `
-      + `(${pct1.format(sigma)} par séance) ; plus la fixation approche, plus les cours sont connus et plus la marge se réduit.`;
-
-    // Offre ouverte
-    const cur = KNOWN_OFFERS.find(x => x.start <= today && today <= x.end);
-    $("current").hidden = !cur;
-    if (cur) {
-      const delta = est / cur.price - 1;
-      $("cur-price").textContent = eur.format(cur.price);
-      $("cur-k").textContent = `Castor Relais ${cur.id}, jusqu'au ${fmtY(cur.end)}`;
-      $("cur-delta").textContent = pct.format(delta);
-      $("cur-delta").className = "delta " + (delta >= 0 ? "up" : "down");
-    }
+    $("method").textContent = `Marge en % (8 chances sur 10). J−n = n séances avant la fixation. Calcul sur la volatilité récente `
+      + `de l'action (${pct1.format(sigma)} par séance) : plus la fixation approche, plus la marge se réduit.`;
 
     $("rows").innerHTML = o.window.slice().reverse().map(k => {
       const p = byKey.get(k);
@@ -449,6 +512,7 @@
     return r.json();
   }).then(load).catch(fail);
   // </cours>
+}
 </script>
 </body>
 </html>
